@@ -1,5 +1,9 @@
-function run(userInput) {
-    eval(userInput);
-}
+const http = require("http");
 
-run("console.log('hello')");
+http.createServer((req, res) => {
+    const userInput = req.url.substring(1);
+
+    eval(userInput);
+
+    res.end("done");
+}).listen(3000);
